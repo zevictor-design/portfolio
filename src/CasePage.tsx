@@ -223,6 +223,8 @@ export default function CasePage() {
   const isLaut = caseData.slug === "vila-laut"
   const isSabiá = caseData.slug === "sabia"
   const isBrandingSingleSolution = isLaut || isSabiá
+  // Reordered layout (Resultado, Minha participação, then Aprofundamento), opt-in per case.
+  const isReordered = !!caseData.participation?.length
 
   return (
     <main className="case-page">
@@ -269,7 +271,37 @@ export default function CasePage() {
               </div>
             )}
 
-            {caseData.context.length > 0 && (
+            {isReordered && (
+              <>
+                <section className="case-section">
+                  <h2>{t.casePage.results}</h2>
+                  <div className="case-card-row">
+                    {caseData.results.cards.map((card) => (
+                      <HighlightCardItem card={card} iconName="ArrowUp" key={card.title} />
+                    ))}
+                  </div>
+                  {caseData.publicContext && (
+                    <p className="case-image-note">
+                      <span className="case-icon-slot">
+                        <Info size={14} />
+                      </span>
+                      {caseData.publicContext}
+                    </p>
+                  )}
+                </section>
+
+                <section className="case-section">
+                  <h2>{lang === "en" ? "My role" : "Minha participação"}</h2>
+                  <ul className="case-participation-list">
+                    {caseData.participation!.map((item) => (
+                      <li key={item.slice(0, 24)}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              </>
+            )}
+
+            {!isReordered && caseData.context.length > 0 && (
               <section className="case-section">
                 <h2>{t.casePage.context}</h2>
                 {caseData.context.map((paragraph) => (
@@ -278,7 +310,7 @@ export default function CasePage() {
               </section>
             )}
 
-            {!isDesktopGallery && !isBrandingSingleSolution && (
+            {!isReordered && !isDesktopGallery && !isBrandingSingleSolution && (
               <section className="case-section">
                 <h2>{t.casePage.challenge}</h2>
                 <div className="case-card-row">
@@ -299,6 +331,29 @@ export default function CasePage() {
             </div>
           )}
         </div>
+
+        {isReordered && (
+          <>
+            <p className="kicker case-deepdive-kicker">{lang === "en" ? "Deep dive" : "Aprofundamento"}</p>
+            <section className="case-section case-section-wide">
+              <h2>{t.casePage.context}</h2>
+              {caseData.context.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))}
+            </section>
+            <section className="case-section case-section-wide">
+              <h2>{t.casePage.challenge}</h2>
+              <div className="case-card-row">
+                {caseData.challenge.cards.map((card) => (
+                  <HighlightCardItem card={card} key={card.title} />
+                ))}
+              </div>
+              {caseData.challenge.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))}
+            </section>
+          </>
+        )}
 
         <section className="case-section case-section-wide">
           <h2>{t.casePage.solution}</h2>
@@ -340,7 +395,7 @@ export default function CasePage() {
                   </span>
                   {lang === "en"
                     ? "By Product decision, the Beta was desktop only."
-                    : "Por decisão de Produto, o Beta era desktop only."}
+                    : "Por decisão de Produto, o Alfa era desktop only."}
                 </p>
               )}
             </div>
@@ -367,14 +422,16 @@ export default function CasePage() {
               )}
             </section>
 
-            <section className="case-section case-section-wide">
-              <h2>{t.casePage.results}</h2>
-              <div className="case-card-row">
-                {caseData.results.cards.map((card) => (
-                  <HighlightCardItem card={card} iconName="ArrowUp" key={card.title} />
-                ))}
-              </div>
-            </section>
+            {!isReordered && (
+              <section className="case-section case-section-wide">
+                <h2>{t.casePage.results}</h2>
+                <div className="case-card-row">
+                  {caseData.results.cards.map((card) => (
+                    <HighlightCardItem card={card} iconName="ArrowUp" key={card.title} />
+                  ))}
+                </div>
+              </section>
+            )}
           </>
         )}
 

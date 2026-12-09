@@ -93,6 +93,11 @@ export type CaseDetail = CaseSummary & {
   demos?: { label: string; src: string }[]
   /** Required when type is "no-demo": exactly 3 highlight cards shown under the header. */
   highlightCards?: HighlightCard[]
+  /** Optional: when set, the case page shows Resultado and "Minha participação" first,
+   * followed by an "Aprofundamento" block (Contexto, Desafio, Solução, Processo). */
+  participation?: string[]
+  /** Optional public-data note shown right under the Resultado cards (reordered layout only). */
+  publicContext?: string
   context: string[]
   challenge: { paragraphs: string[]; cards: HighlightCard[] }
   solution: {
@@ -179,13 +184,13 @@ function buildDetail(
 }
 
 const caseTitles: Record<string, string> = {
-  "luiza-labs": "Criação do novo Magalu Ads",
-  "magalu-craft": "Da ilustração dos personagens ao desenvolvimento.",
-  loft: "Conversão de agendamento e Design System",
-  incognia: "Transformando complexidade em decisões mais claras",
-  ume: "Uma nova experiência, um novo App",
-  "vila-laut": "Onde a natureza descansa",
-  sabia: "Instituto de pediatria",
+  "luiza-labs": "Magalu Ads: campanha em dois passos",
+  "magalu-craft": "Landing page e personagens do Magalu Ads",
+  loft: "Loft: mais conversão e um Design System para três marcas",
+  incognia: "Incognia: análise de risco mais clara, e um novo analytics no produto",
+  ume: "Ume: um novo app de crédito",
+  "vila-laut": "Vila Laut: identidade para uma pousada em Porto de Galinhas",
+  sabia: "Instituto Sabiá: identidade para um instituto de pediatria",
   "casa-nui": "Casa Nui",
 }
 
@@ -198,35 +203,35 @@ const magaluChallengeCards: HighlightCard[] = [
   {
     icon: "UserCog",
     title: "Feito para especialistas",
-    text: "Pensado para consultores de mídia operarem, não os sellers: pouco destaque no site e muito jargão técnico.",
+    text: "Pensado para consultores de mídia operarem, não os sellers. Muito jargão e pouco destaque no site.",
   },
   {
     icon: "TrendingDown",
     title: "Instabilidade e baixo resultado",
-    text: "Falhas técnicas recorrentes e campanhas com resultado fraco minavam a confiança de quem testava o produto.",
+    text: "Falhas técnicas e campanhas fracas minavam a confiança de quem testava.",
   },
   {
     icon: "Users",
     title: "Sem espaço para o pequeno seller",
-    text: "Sem incentivo para campanhas menores, o produto ficava fora do alcance da maior parte dos sellers.",
+    text: "Sem incentivo para campanhas menores, o produto ficava fora do alcance da maioria.",
   },
 ]
 
 const magaluResultCards: HighlightCard[] = [
   {
     icon: "TrendingUp",
-    title: "Nova linha de receita",
-    text: "O Magalu Ads se tornou uma linha de receita relevante, com faturamento na casa de centenas de milhares de reais já nos dois primeiros meses de teste.",
+    title: "Centenas de milhares de reais",
+    text: "em faturamento nos dois primeiros meses de teste.",
   },
   {
     icon: "Zap",
-    title: "Criação em dois passos",
-    text: "Criar uma campanha, que antes dependia de um consultor de mídia, passou a caber em dois passos fáceis de entender.",
+    title: "Dois passos",
+    text: "para criar uma campanha, que antes dependia de um consultor de mídia especialista.",
   },
   {
     icon: "Rocket",
-    title: "Alfa em menos de um ano",
-    text: "Da decisão de reconstruir o produto ao lançamento da alfa, testada com early adopters e marcas grandes, levou menos de um ano.",
+    title: "Menos de 1 ano",
+    text: "do entendimento do problema, definição da visão de Produto ao lançamento da versão Alfa, com early adopters e marcas grandes usando.",
   },
 ]
 
@@ -235,22 +240,28 @@ const magaluDetail: CaseDetail = {
   company: "Luiza Labs",
   categoryKey: "product",
   logo: "/assets/logos/logo-magalu.svg",
-  tags: ["Produto",  "Ad Tech", "B2B", "Self-service", "Validação com early adopters"],
+  tags: ["Produto", "Ad Tech", "B2B", "Self-service", "Early adopters"],
   title: caseTitles["luiza-labs"],
   subtitle:
-    "Um time fruto da aquisição da In Loco tinha a missão de reconstruir do zero o produto de Ads da Magalu, saindo de uma ferramenta operada por consultores de mídia para uma experiência self-service para os vendedores em dois passos.",
+    "Liderei o design na construção do novo Ads da Magalu.",
   type: "demo",
   demoSrc: "/demos/magalu-ads.html?v=3",
+  publicContext: "No segundo trimestre de 2024, o Magalu Ads já reunia mais de 3,7 mil anunciantes ativos.",
+  participation: [
+    "Liderei o design do produto, da visão de produto ao lançamento da versão alfa.",
+    "Entrei no início, definindo visão e roadmap junto com PM, Engenharia, Dados e Liderança.",
+    "Desenhei a criação de campanha: o essencial primeiro, configurações avançadas depois.",
+    "Conduzi a pesquisa, os testes com protótipos e o programa de early adopters que validou a alfa.",
+    "Fiz também a landing page do produto e a linha de personagens ilustrados (case Magalu Craft).",
+  ],
   context: [
-    "A Magalu tem no seu ecossistema de marketplace mais de 360 mil parceiros ativos. Em 2021 a empresa tinha no primeiro trimestre de 2021: 56 mil vendedores na sua plataforma, a companhia terminou aqule ano com incríveis 160 vendedores.",
-    "Apesar do ecosistema já gigante, seu produto de Ads era muito fraco perto do potencial da marca. Pequenos vendedores a marcas como a Samsung, tinham pouca forma eficiente de dar destaque aos próprios produtos dentro do site.",
-    "Para resolver isso, a Magalu adquiriu a In Loco, empresa de Ad Tech onde eu era designer de produto. A empresa recifense já se destacava no mercado brasileiro por uma tecnologia precisa, privacy by design e um ROI consistente para seus clientes.", 
-    "Da aquisição nasceu a squad Magalu Ads. Tínhamos autonomia para reconstruir o produto de anúncios da Magalu do zero, usando toda a bagagem técnica trazida da In Loco.",
+    "O Magalu tem mais de 360 mil parceiros ativos no marketplace. Mesmo assim, o produto de Ads era feito para consultores de mídia, com pouco destaque no site e muito jargão. Pequenos sellers tinham poucas formas de destacar os próprios produtos.",
+    "Para mudar isso, o Magalu comprou a In Loco, empresa de Ad Tech onde eu era designer de produto. Da aquisição nasceu a squad do Magalu Ads, com autonomia para reconstruir o produto do zero.",
   ],
   challenge: {
     cards: magaluChallengeCards,
     paragraphs: [
-      "Reconstruir um produto de Ads do zero envolve mais que a mecânica de campanha, cobrança e alcance: era preciso desenhar a lógica de placement e um sistema de preço justo, com lance e orçamento variáveis, tudo sobre uma arquitetura legada e com limitações reais de dados.",
+      "Reconstruir Ads vai além da mecânica de campanha: campanha, cobrança, alcance, lógica de placement e preço justo, com lance e orçamento variáveis, sobre arquitetura legada e dados limitados.",
     ],
   },
   solution: {
@@ -268,15 +279,16 @@ const magaluDetail: CaseDetail = {
       ],
     },
     paragraphs: [
-      "O processo começou pela experiência existente: entender onde sellers e marcas travavam, mapear fluxos e comparar com outras plataformas de Ads. A partir daí, desenhamos a arquitetura de informação, testamos protótipos com usuários reais e evoluímos a interface junto com a Engenharia.",
-      "A decisão de design mais importante foi o nível de controle que o seller teria ao criar uma campanha. Entre uma experiência simples, com configurações avançadas para depois, e atacar de cara pontos como público-alvo e orçamento, escolhemos a primeira: priorizamos velocidade de lançamento, deixando de fora da primeira versão algumas configurações importantes para grupos específicos.",
-      "O resultado foi um produto reconstruído do zero: mais simples de operar, com resultado mais fácil de entender e ROI relevante para quem anunciava.",
+      "Comecei pela experiência existente: onde sellers e marcas travavam, os fluxos e o que outras plataformas de Ads faziam. Depois desenhei a arquitetura de informação, testei protótipos com usuários e evoluí a interface junto com a Engenharia.",
+      "A decisão mais importante foi o controle que o seller teria ao criar uma campanha. Escolhi uma experiência simples, com configurações avançadas para depois, em vez de pedir público e orçamento logo de cara. Priorizei velocidade de lançamento e deixei de fora da primeira versão algumas configurações importantes para grupos específicos.",
     ],
   },
   process: {
     paragraphs: [
-      "Entrei no início da iniciativa, direto na definição da visão de produto e do roadmap, ao lado de PM, Engenharia, Data e Liderança, levando a experiência da pesquisa até a implementação.",
-      "Para validar a direção antes do lançamento amplo, montamos um programa de early adopters, um grupo fechado de sellers e marcas testando a versão alfa, o que permitiu ajustar a experiência com dados reais de uso antes de abrir o produto para todos.",
+      "Começamos entendendo o produto da época. Fizemos pesquisas quantitativas para identificar, com dados, as principais dores de quem usava a ferramenta.",
+      "Em paralelo, conduzimos entrevistas qualitativas com operadores de mídia das empresas que usavam o produto antigo, para entender de perto como eles operavam as campanhas e onde sentiam mais dificuldade.",
+      "Com essa base, desenhamos protótipos e validamos com usuários, refinando a experiência até chegar à criação de campanha em dois passos.",
+      "Por fim, montamos um programa de early adopters: um grupo fechado de sellers e marcas que testou e usou o produto até o lançamento da alfa. Isso nos deu dados reais de uso para ajustar a experiência antes de abrir o produto para todos.",
     ],
   },
   results: {
