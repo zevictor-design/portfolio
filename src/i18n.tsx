@@ -61,7 +61,7 @@ export const translations = {
         ai: "IA",
       },
       titles: {
-        "Luiza Labs": "Magalu Ads: campanha em dois passos",
+        "Luiza Labs": "Criação do novo Magalu Ads",
         Magalu: "Landing page e personagens do Magalu Ads",
         Loft: "Loft: mais conversão e um Design System para três marcas",
         Incognia: "Incognia: análise de risco mais clara, e um novo analytics no produto",
@@ -190,7 +190,7 @@ export const translations = {
         ai: "AI",
       },
       titles: {
-        "Luiza Labs": "Magalu Ads: two-step campaign",
+        "Luiza Labs": "Building the new Magalu Ads",
         Magalu: "Magalu Ads: landing page and character design",
         Loft: "Loft: higher conversion and a Design System for three brands",
         Incognia: "Incognia: clearer risk analysis and new in-product analytics",

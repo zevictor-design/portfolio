@@ -184,7 +184,7 @@ function buildDetail(
 }
 
 const caseTitles: Record<string, string> = {
-  "luiza-labs": "Magalu Ads: campanha em dois passos",
+  "luiza-labs": "Criação do novo Magalu Ads",
   "magalu-craft": "Landing page e personagens do Magalu Ads",
   loft: "Loft: mais conversão e um Design System para três marcas",
   incognia: "Incognia: análise de risco mais clara, e um novo analytics no produto",
