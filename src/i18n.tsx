@@ -8,7 +8,7 @@ export const translations = {
     meta: {
       title: "Victor Araújo • Senior Product Designer",
       description:
-        "Product Designer com 10+ anos de experiência. Desenho produtos que simplificam problemas complexos, do discovery à implementação assistida com agentes de IA.",
+        "Product Designer sênior com 10+ anos em Ad Tech, anti-fraude, PropTech, marketplace e fintech. Portfólio de Victor Araújo.",
     },
     nav: {
       inicio: "Início",
@@ -51,7 +51,7 @@ export const translations = {
       ctaContact: "Entrar em contato",
     },
     cases: {
-      kicker: "UM PEDAÇO DA MINHA HISTÓRIA",
+      kicker: "O impacto do meu trabalho",
       title: "Cases que me dão orgulho",
       categories: {
         all: "All",
@@ -137,7 +137,7 @@ export const translations = {
     meta: {
       title: "Victor Araújo • Senior Product Designer",
       description:
-        "Product Designer with 10+ years of experience designing products that simplify complex problems, from discovery to AI-assisted implementation.",
+        "Senior Product Designer with 10+ years in Ad Tech, anti-fraud, PropTech, marketplace and fintech. Victor Araújo's portfolio.",
     },
     nav: {
       inicio: "Home",
@@ -180,7 +180,7 @@ export const translations = {
       ctaContact: "Get in touch",
     },
     cases: {
-      kicker: "A PIECE OF MY STORY",
+      kicker: "The impact of my work",
       title: "Cases I'm proud of",
       categories: {
         all: "All",
@@ -305,6 +305,12 @@ export function LangProvider({ children }: { children: ReactNode }) {
     document.title = meta.title
     const descriptionTag = document.querySelector('meta[name="description"]')
     if (descriptionTag) descriptionTag.setAttribute("content", meta.description)
+
+    const ogDescriptionTag = document.querySelector('meta[property="og:description"]')
+    if (ogDescriptionTag) ogDescriptionTag.setAttribute("content", meta.description)
+
+    const twitterDescriptionTag = document.querySelector('meta[name="twitter:description"]')
+    if (twitterDescriptionTag) twitterDescriptionTag.setAttribute("content", meta.description)
   }, [lang])
 
   const value: LangContextValue = {
