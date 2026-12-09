@@ -325,6 +325,7 @@
   background-image: var(--hero-fallback);
   background-position: center;
   background-size: cover;
+  filter: var(--hero-filter);
 }
 
 .hero-background {
@@ -332,6 +333,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: var(--hero-filter);
   contain: layout paint style;
   transform: translateZ(0);
   backface-visibility: hidden;
@@ -455,7 +457,7 @@
 .nav-links a {
   border-bottom: 1px solid transparent;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 22px;
   text-decoration: none;
@@ -518,26 +520,25 @@
 }
 
 .hero-content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
   padding-top: 56px;
   padding-bottom: 56px;
   text-align: center;
 }
 
-.hero-diagram {
-  width: min(100%, clamp(560px, 75svh, 700px));
-  height: auto;
-  margin-top: 32px;
-  margin-bottom: -16px;
+.hero-copy {
+  display: flex;
+  width: min(100%, 980px);
+  flex-direction: column;
+  align-items: center;
 }
 
 .hero-proof {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 16px;
   margin-top: 24px;
 }
@@ -548,8 +549,8 @@
 }
 
 .hero-proof-avatars img {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   margin-left: -8px;
   border: 2px solid var(--page);
   border-radius: 50%;
@@ -567,10 +568,10 @@
 .hero-proof-text {
   color: var(--muted-2);
   font-family: 'Bricolage Grotesque:Bold', Arial, sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 0.02em;
   line-height: 24px;
-  text-align: left;
+  text-align: center;
   text-transform: uppercase;
 }
 
@@ -580,19 +581,19 @@
 }
 
 .hero h1 {
-  margin-top: 24px;
+  margin-top: 0;
   font-family: 'Bricolage Grotesque:Bold', Arial, sans-serif;
-  font-size: clamp(42px, 5.3vw, 76px);
+  font-size: clamp(70px, 8.9vw, 142px);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
 
 .hero-script {
-  margin-top: -20px;
+  margin-top: 0;
   color: var(--muted);
   font-family: 'Fraunces', 'Fraunces:Regular', Georgia, serif;
-  font-size: clamp(28px, 4.72vw, 68px);
+  font-size: clamp(26px, 2.7vw, 52px);
   font-style: italic;
   font-weight: 200;
   font-variation-settings:
@@ -634,7 +635,7 @@
   padding: 11px 24px;
   border: 1px solid;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 22px;
   text-decoration: none;
@@ -1027,7 +1028,7 @@
 .about-formation h3,
 .about-skills h3 {
   font-family: 'Bricolage Grotesque:Bold', Arial, sans-serif;
-  font-size: 28px;
+  font-size: 26px;
   font-variation-settings:
     'opsz' 14,
     'wdth' 100;
@@ -1428,10 +1429,6 @@
     display: inline;
   }
 
-  .hero-diagram {
-    display: none;
-  }
-
   .header-bar {
     padding-block: 16px;
   }
@@ -1470,6 +1467,7 @@
   }
 
   .hero-content {
+    grid-template-columns: minmax(0, 1fr);
     padding-top: 108px;
   }
 
@@ -1483,19 +1481,19 @@
   }
 
   .hero-proof-text {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 18px;
   }
 
   .hero h1 {
-    margin-top: 20px;
+    margin-top: 0;
     font-size: clamp(48px, 15vw, 64px);
     line-height: 0.95;
   }
 
   .hero-script {
     max-width: 350px;
-    margin-top: 4px;
+    margin-top: 0;
     font-size: 28px;
     line-height: 1.28;
   }

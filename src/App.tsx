@@ -41,7 +41,7 @@ function Hero({
   activeSection: SectionId
   onContact: () => void
 }) {
-  const { t, lang } = useLang()
+  const { t } = useLang()
   const { theme } = useTheme()
 
   return (
@@ -73,40 +73,33 @@ function Hero({
       />
       <div className="hero-shade" aria-hidden="true" />
       <div className="hero-content shell">
-        <img
-          className="hero-diagram"
-          src={publicAsset(
-            `/assets/diagram/diagrama-${theme}${lang === "en" ? "-en" : ""}.svg`,
-          )}
-          alt=""
-          aria-hidden="true"
-        />
-        <h1>{t.hero.title}</h1>
-        <p className="hero-script">
-          {t.hero.scriptPre}
-          <em>{t.hero.scriptEm}</em>
-          {t.hero.scriptPost}
-        </p>
-        <div className="hero-proof">
-          <div className="hero-proof-avatars" aria-hidden="true">
-            <img src={publicAsset("/assets/logos/logo-ufpe.svg")} alt="" />
-            <img src={publicAsset("/assets/logos/logo-ume.svg")} alt="" />
-            <img src={publicAsset("/assets/logos/logo-incognia.svg")} alt="" />
-            <img src={publicAsset("/assets/logos/logo-loft.svg")} alt="" />
-            <img src={publicAsset("/assets/logos/logo-magalu.svg")} alt="" />
-          </div>
-          <p className="hero-proof-text">
-            <strong>{t.hero.proofStrong}</strong> {t.hero.proofRest}
+        <div className="hero-copy">
+          <h1>{t.hero.title}</h1>
+          <p className="hero-script">
+            {t.hero.scriptPre}
+            <em>{t.hero.scriptEm}</em>
+            {t.hero.scriptPost}
           </p>
-        </div>
-        <p className="hero-description">{t.hero.description}</p>
-        <div className="hero-buttons">
-          <a className="button button-primary" href="#cases">
-            {t.hero.ctaCases} <ArrowDown size={16} />
-          </a>
-          <button className="button button-secondary" type="button" onClick={onContact}>
-            {t.hero.ctaContact}
-          </button>
+          <div className="hero-proof">
+            <div className="hero-proof-avatars" aria-hidden="true">
+              <img src={publicAsset("/assets/logos/logo-ufpe.svg")} alt="" />
+              <img src={publicAsset("/assets/logos/logo-ume.svg")} alt="" />
+              <img src={publicAsset("/assets/logos/logo-incognia.svg")} alt="" />
+              <img src={publicAsset("/assets/logos/logo-loft.svg")} alt="" />
+              <img src={publicAsset("/assets/logos/logo-magalu.svg")} alt="" />
+            </div>
+            <p className="hero-proof-text">
+              <strong>{t.hero.proofStrong}</strong> {t.hero.proofRest}
+            </p>
+          </div>
+          <div className="hero-buttons">
+            <a className="button button-primary" href="#cases">
+              {t.hero.ctaCases} <ArrowDown size={16} />
+            </a>
+            <button className="button button-secondary" type="button" onClick={onContact}>
+              {t.hero.ctaContact}
+            </button>
+          </div>
         </div>
       </div>
     </section>

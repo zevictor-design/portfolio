@@ -8,7 +8,7 @@ export const translations = {
     meta: {
       title: "Victor Araújo • Senior Product Designer",
       description:
-        "Product Designer com +11 anos de experiência. Desenho produtos que simplificam problemas complexos, do discovery à implementação assistida com agentes de IA.",
+        "Product Designer com 10+ anos de experiência. Desenho produtos que simplificam problemas complexos, do discovery à implementação assistida com agentes de IA.",
     },
     nav: {
       inicio: "Início",
@@ -40,12 +40,12 @@ export const translations = {
       results: "Resultado",
     },
     hero: {
-      proofStrong: "+ 11 ANOS",
+      proofStrong: "10+ ANOS",
       proofRest: "atuando em design de produto",
-      title: "Design centrado no usuário",
-      scriptPre: "com o ",
-      scriptEm: "poder",
-      scriptPost: " dos agentes de IA.",
+      title: "Simplificar",
+      scriptPre: "Problemas complexos em ",
+      scriptEm: "soluções",
+      scriptPost: " inteligentes.",
       description: <>Desenhando produtos que simplificam problemas complexos.</>,
       ctaCases: "Ver cases",
       ctaContact: "Entrar em contato",
@@ -103,7 +103,7 @@ export const translations = {
       bio: [
         "Atuo na interseção entre design, produto, engenharia e negócio, gosto de transformar problemas complexos em soluções simples e escaláveis. Como Product Designer ou Builder, encaro o produto de ponta a ponta: da descoberta do problema à prototipação, validação e implementação assistida com IA.",
         "Agentes de IA estão presentes em todo meu processo de Design, ela é um meio para ter mais agilidade.",
-        "Ao longo de mais de 12 anos, trabalhei em produtos de AdTech, prevenção a fraudes, marketplace, proptech e fintech, de startups em estruturação a empresas com operações em escala.",
+        "Ao longo de 10+ anos, trabalhei em produtos de AdTech, prevenção a fraudes, marketplace, proptech e fintech, de startups em estruturação a empresas com operações em escala.",
         "Hoje, como Product Designer independente, conduzo projetos de ponta a ponta e utilizo IA para desenvolver as primeiras versões em front-end, facilitando a evolução junto à engenharia. Também lidero projetos de branding e identidade visual pela 008 Design, minha própria operação.",
       ],
       education: "Formação",
@@ -137,7 +137,7 @@ export const translations = {
     meta: {
       title: "Victor Araújo • Senior Product Designer",
       description:
-        "Product Designer with 11+ years of experience designing products that simplify complex problems, from discovery to AI-assisted implementation.",
+        "Product Designer with 10+ years of experience designing products that simplify complex problems, from discovery to AI-assisted implementation.",
     },
     nav: {
       inicio: "Home",
@@ -169,12 +169,12 @@ export const translations = {
       results: "Results",
     },
     hero: {
-      proofStrong: "+ 11 YEARS",
-      proofRest: "in product design",
-      title: "User-centered design",
-      scriptPre: "with the ",
-      scriptEm: "power",
-      scriptPost: " of agentic AI.",
+      proofStrong: "10+ YEARS",
+      proofRest: "working in product design",
+      title: "Simplify",
+      scriptPre: "Complex problems into ",
+      scriptEm: "intelligent",
+      scriptPost: " solutions.",
       description: <>Designing products that simplify complex problems.</>,
       ctaCases: "See cases",
       ctaContact: "Get in touch",
@@ -232,7 +232,7 @@ export const translations = {
       bio: [
         "I work at the intersection of design, product, engineering and business, and I like turning complex problems into simple, scalable solutions. As a Product Designer or Builder, I own the product end to end: from problem discovery to prototyping, validation and AI-assisted implementation.",
         "AI agents are present throughout my design process, as a means to move faster.",
-        "Over more than 12 years, I've worked on products in AdTech, fraud prevention, marketplace, proptech and fintech, from early-stage startups to companies operating at scale.",
+        "For 10+ years, I've worked on products in AdTech, fraud prevention, marketplace, proptech and fintech, from early-stage startups to companies operating at scale.",
         "Today, as an independent Product Designer, I run projects end to end and use AI to build the first front-end versions, making it easier to evolve alongside engineering. I also lead branding and visual identity projects through 008 Design, my own studio.",
       ],
       education: "Education",
