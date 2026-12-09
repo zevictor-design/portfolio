@@ -240,7 +240,7 @@ const magaluDetail: CaseDetail = {
   company: "Luiza Labs",
   categoryKey: "product",
   logo: "/assets/logos/logo-magalu.svg",
-  tags: ["Produto", "Ad Tech", "B2B", "Self-service", "Early adopters"],
+  tags: ["Produto", "Ad Tech", "B2B", "Self-service", "Research"],
   title: caseTitles["luiza-labs"],
   subtitle:
     "Liderei o design na construção do novo Ads da Magalu.",
@@ -696,7 +696,7 @@ const magaluDetailEn: CaseDetail = {
   company: "Luiza Labs",
   categoryKey: "product",
   logo: "/assets/logos/logo-magalu.svg",
-  tags: ["Product", "Ad Tech", "B2B", "Self-service", "Early adopter validation"],
+  tags: ["Product", "Ad Tech", "B2B", "Self-service", "Research"],
   title: "Building the new Magalu Ads",
   subtitle:
     "A team born from the In Loco acquisition was tasked with rebuilding Magalu's Ads product from scratch, moving from a tool operated by media consultants to a self-service experience sellers could use in two steps.",
