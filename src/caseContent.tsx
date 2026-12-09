@@ -243,7 +243,7 @@ const magaluDetail: CaseDetail = {
   tags: ["Produto", "Ad Tech", "B2B", "Self-service", "Research"],
   title: caseTitles["luiza-labs"],
   subtitle:
-    "Liderei o design na construção do novo Ads da Magalu.",
+    "Liderei o design e apoiei a visão de produto na construção do novo Ads da Magalu.",
   type: "demo",
   demoSrc: "/demos/magalu-ads.html?v=3",
   publicContext: "No segundo trimestre de 2024, o Magalu Ads já reunia mais de 3,7 mil anunciantes ativos.",
@@ -699,7 +699,7 @@ const magaluDetailEn: CaseDetail = {
   tags: ["Product", "Ad Tech", "B2B", "Self-service", "Research"],
   title: "Building the new Magalu Ads",
   subtitle:
-    "A team born from the In Loco acquisition was tasked with rebuilding Magalu's Ads product from scratch, moving from a tool operated by media consultants to a self-service experience sellers could use in two steps.",
+    "I led the design and supported the product vision while building Magalu's new Ads product.",
   type: "demo",
   demoSrc: "/demos/magalu-ads.html?v=3",
   context: [
