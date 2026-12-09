@@ -264,7 +264,7 @@
   --footer-name: #757677;
   --footer-role: #9e9fa0;
   --hero-fallback: url('/assets/20b4a.png');
-  --hero-filter: brightness(1.85) saturate(0.55);
+  --hero-filter: brightness(1.05) saturate(1);
 }
 
 @layer base {
@@ -593,7 +593,7 @@
   margin-top: 0;
   color: var(--muted);
   font-family: 'Fraunces', 'Fraunces:Regular', Georgia, serif;
-  font-size: clamp(26px, 2.7vw, 52px);
+  font-size: clamp(26px, 2.7vw, 40px);
   font-style: italic;
   font-weight: 200;
   font-variation-settings:
