@@ -220,18 +220,18 @@ const magaluChallengeCards: HighlightCard[] = [
 const magaluResultCards: HighlightCard[] = [
   {
     icon: "TrendingUp",
-    title: "Centenas de milhares de reais",
-    text: "em faturamento nos dois primeiros meses de teste.",
+    title: "Centenas de milhares de reais em dois meses",
+    text: "Faturamento significativo nos primeiros meses de testes com a versão Alfa.",
   },
   {
     icon: "Zap",
-    title: "Dois passos",
-    text: "para criar uma campanha, que antes dependia de um consultor de mídia especialista.",
+    title: "Criação de campanha em dois passos",
+    text: "Simples e self-service: o seller cria sozinho, sem depender de um consultor de mídia especialista.",
   },
   {
     icon: "Rocket",
     title: "Menos de 1 ano",
-    text: "do entendimento do problema, definição da visão de Produto ao lançamento da versão Alfa, com early adopters e marcas grandes usando.",
+    text: "Do entendimento do problema ao lançamento da primeira versão, com early adopters e marcas grandes usando o produto.",
   },
 ]
 
@@ -248,15 +248,15 @@ const magaluDetail: CaseDetail = {
   demoSrc: "/demos/magalu-ads.html?v=3",
   publicContext: "No segundo trimestre de 2024, o Magalu Ads já reunia mais de 3,7 mil anunciantes ativos.",
   participation: [
-    "Liderei o design do produto, da visão de produto ao lançamento da versão alfa.",
-    "Entrei no início, definindo visão e roadmap junto com PM, Engenharia, Dados e Liderança.",
-    "Desenhei a criação de campanha: o essencial primeiro, configurações avançadas depois.",
-    "Conduzi a pesquisa, os testes com protótipos e o programa de early adopters que validou a alfa.",
-    "Fiz também a landing page do produto e a linha de personagens ilustrados (case Magalu Craft).",
+    "Liderei o design e apoiei a visão de produto, do discovery ao lançamento.",
+    "Entrei no início do projeto, defini visão e roadmap junto com o Produto e as Lideranças.",
+    "Conduzi a pesquisa, os testes com protótipos e o programa de early adopters que validou a solução lançada.",
+    "Uma experiência simples, com uma criação de campanha em apenas dois passos.",
+    "Área de Analytics com dados de desempenho das campanhas em tempo real.",
+    "Landing page do produto e ilustração dos personagens (case Magalu Craft).",
   ],
   context: [
-    "O Magalu tem mais de 360 mil parceiros ativos no marketplace. Mesmo assim, o produto de Ads era feito para consultores de mídia, com pouco destaque no site e muito jargão. Pequenos sellers tinham poucas formas de destacar os próprios produtos.",
-    "Para mudar isso, o Magalu comprou a In Loco, empresa de Ad Tech onde eu era designer de produto. Da aquisição nasceu a squad do Magalu Ads, com autonomia para reconstruir o produto do zero.",
+    "O Magalu tem mais de 360 mil parceiros ativos no seu marketplace. Mesmo assim, o produto de Ads desperdiçava esse pontencial. O produto era complicado e difícil de operar. Era utilizado por consultores de mídia e apresentava pouco destaque no site. Pequenos sellers tinham poucas formas de destacar os próprios produtos e quando tentavam usar, sentiam que não sabiam criar campanhas da forma correta.",
   ],
   challenge: {
     cards: magaluChallengeCards,

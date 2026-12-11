@@ -1694,6 +1694,8 @@
 .case-layout-side {
   flex: 0 0 auto;
   width: 420px;
+  /* Lets the phone size itself from this column (cqw) instead of from the page. */
+  container-type: inline-size;
 }
 
 .case-hero-head {
@@ -1975,16 +1977,39 @@
 }
 
 .case-phone-wrap {
+  /* Phone width: never wider than its column, never taller than the screen (the frame is
+     ~1.8x as tall as it is wide), never above --phone-max or below 240px. */
+  --phone-max: 345px;
+  --phone-w: min(100cqw, clamp(240px, min(var(--phone-max), calc((100vh - 200px) / 1.8018)), var(--phone-max)));
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 .case-phone-label {
-  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  /* 32px of visible space to the phone: the frame image has ~3.48% transparent padding
+     on top, which is 0.0627 x the phone width. */
+  margin-bottom: calc(32px - var(--phone-w) * 0.0627);
+  text-align: center;
+}
+
+.case-phone-label strong {
+  color: var(--text);
+  font-family: 'Bricolage Grotesque:Bold', Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.case-phone-label span {
   color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .case-phone-switcher {
@@ -2023,7 +2048,8 @@
 
 .case-phone {
   position: relative;
-  width: 300px;
+  width: var(--phone-w);
+  max-width: 100%;
   aspect-ratio: 2664 / 4800;
 }
 
@@ -2047,6 +2073,103 @@
   background: #fff;
 }
 
+.case-phone-hint {
+  position: absolute;
+  left: 12.76%;
+  top: 5.17%;
+  width: 74.48%;
+  height: 89.66%;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 34px;
+  pointer-events: none;
+}
+
+.case-phone-hint-finger {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  width: calc(var(--phone-w) * 0.128);
+  height: calc(var(--phone-w) * 0.128);
+  margin: calc(var(--phone-w) * -0.064) 0 0 calc(var(--phone-w) * -0.064);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  background: rgba(24, 28, 36, 0.34);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  animation: phone-hint-swipe 2.3s cubic-bezier(0.45, 0, 0.25, 1) 0.4s 3 both;
+}
+
+.case-phone-hint-finger::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  opacity: 0;
+  animation: phone-hint-ripple 2.3s ease-out 0.4s 3 both;
+}
+
+@keyframes phone-hint-swipe {
+  0% {
+    top: 72%;
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  12% {
+    top: 72%;
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  22% {
+    top: 72%;
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  58% {
+    top: 30%;
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  70% {
+    top: 30%;
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  85%,
+  100% {
+    top: 30%;
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes phone-hint-ripple {
+  0%,
+  10% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  14% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  34% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-phone-hint {
+    display: none;
+  }
+}
+
 .case-phone-coming-soon {
   display: flex;
   flex-direction: row;
@@ -2068,14 +2191,16 @@
 }
 
 .case-phone-disclaimer {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  max-width: 300px;
-  margin-top: 24px;
+  display: block;
+  width: 100%;
+  max-width: var(--phone-w);
+  /* 32px of visible space below the phone (the frame image has ~3.48% transparent padding
+     at the bottom, i.e. 0.0627 x the phone width). */
+  margin-top: calc(32px - var(--phone-w) * 0.0627);
   color: var(--muted-2);
   font-size: 12px;
   line-height: 1.5;
+  text-align: center;
 }
 
 .case-participation-list {
@@ -2119,6 +2244,11 @@
 }
 
 .case-phone-disclaimer .case-icon-slot {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: -3px;
   color: var(--muted-2);
 }
 
@@ -2136,8 +2266,8 @@
     width: 100%;
   }
 
-  .case-phone {
-    width: 260px;
+  .case-phone-wrap {
+    --phone-max: 299px;
   }
 
   .case-image-row-four {

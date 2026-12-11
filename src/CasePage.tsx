@@ -53,7 +53,7 @@ import { getCaseBySlug } from "./caseContent"
 import { ContactModal, Footer, Header } from "./layout"
 import { useLang } from "./i18n"
 import { publicAsset } from "./publicAsset"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 type LucideIconComponent = ComponentType<{ size?: number; strokeWidth?: number }>
 
@@ -147,14 +147,51 @@ function PhoneMockup({
   html?: string
   demos?: { label: string; src: string }[]
 }) {
+  const { lang } = useLang()
   const [activeDemo, setActiveDemo] = useState(0)
+  // "Ghost gesture" hint: a translucent finger swipes up and down inside the phone a few
+  // times when it scrolls into view, then stops. It disappears on the first interaction.
+  const [hint, setHint] = useState<"idle" | "playing" | "done">("idle")
+  const phoneRef = useRef<HTMLDivElement>(null)
+  const dismissHint = () => setHint((state) => (state === "done" ? state : "done"))
   const hasMultipleDemos = !!demos && demos.length > 1
   const activeSrc = hasMultipleDemos ? demos![activeDemo].src : src
   const isDesignSystemDemo = hasMultipleDemos && demos![activeDemo].label === "Design System"
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setHint("done")
+      return
+    }
+    const node = phoneRef.current
+    if (!node || typeof IntersectionObserver === "undefined") return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHint((state) => (state === "idle" ? "playing" : state))
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.6 },
+    )
+    observer.observe(node)
+    // Taps/clicks inside the iframe do not bubble to the page: the window loses focus to it.
+    const onBlur = () => {
+      if (document.activeElement instanceof HTMLIFrameElement) dismissHint()
+    }
+    window.addEventListener("blur", onBlur)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("blur", onBlur)
+    }
+  }, [])
+
   return (
     <div className="case-phone-wrap">
-      <p className="case-phone-label">Demonstração</p>
+      <p className="case-phone-label">
+        <strong>{lang === "en" ? "Try the experience" : "Teste a experiência"}</strong>
+        <span>{lang === "en" ? "Scroll, tap and explore the prototype" : "Role, clique e explore o protótipo"}</span>
+      </p>
       {hasMultipleDemos && (
         <div className="case-phone-switcher" role="tablist" aria-label="Escolher demonstração">
           {demos!.map((demo, index) => (
@@ -171,7 +208,14 @@ function PhoneMockup({
           ))}
         </div>
       )}
-      <div className="case-phone" aria-hidden={false}>
+      <div
+        className="case-phone"
+        aria-hidden={false}
+        ref={phoneRef}
+        onMouseEnter={dismissHint}
+        onPointerDown={dismissHint}
+        onTouchStart={dismissHint}
+      >
         {isDesignSystemDemo ? (
           <div className="case-phone-screen case-phone-coming-soon" role="status">
             <span className="case-phone-coming-soon-icon" aria-hidden="true">
@@ -183,6 +227,16 @@ function PhoneMockup({
           <iframe title="Protótipo interativo do case" src={publicAsset(activeSrc)} className="case-phone-screen" />
         ) : (
           <iframe title="Protótipo interativo do case" srcDoc={html} className="case-phone-screen" />
+        )}
+        {hint === "playing" && !isDesignSystemDemo && (
+          <div className="case-phone-hint" aria-hidden="true">
+            <span
+              className="case-phone-hint-finger"
+              onAnimationEnd={(event) => {
+                if (event.animationName === "phone-hint-swipe") setHint("done")
+              }}
+            />
+          </div>
         )}
         <img className="case-phone-frame" src={publicAsset("/assets/phone-mockup.webp")} alt="" />
       </div>

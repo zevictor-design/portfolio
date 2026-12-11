@@ -75,12 +75,12 @@
         align-items: center;
         justify-content: space-between;
         flex: 0 0 auto;
-        padding: 20px 20px 16px;
+        padding: 20px 16px 16px;
         background: #fff;
       }
 
       .list-topbar {
-        padding: 20px 20px 16px;
+        padding: 20px 16px 16px;
         border-bottom: 1px solid #e5e7eb;
       }
 
@@ -93,8 +93,9 @@
       .menu-icon {
         display: grid;
         place-items: center;
-        width: 20px;
-        height: 20px;
+        width: 36px;
+        height: 36px;
+        margin: -8px;
         padding: 0;
         border: none;
         border-radius: 50%;
@@ -145,7 +146,7 @@
         align-items: center;
         justify-content: center;
         gap: 24px;
-        padding: 24px 32px 64px;
+        padding: 24px 16px 64px;
         text-align: center;
       }
 
@@ -156,8 +157,9 @@
       }
 
       .empty-text {
+        margin-bottom: -8px;
         max-width: 260px;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 400;
         line-height: 1.15;
         color: #4b5563;
@@ -172,7 +174,7 @@
         border-radius: 12px;
         background: #0086ff;
         color: #fff;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 500;
         transition: background 140ms ease;
       }
@@ -235,8 +237,9 @@
       .icon-btn {
         display: grid;
         place-items: center;
-        width: 28px;
-        height: 28px;
+        width: 36px;
+        height: 36px;
+        margin: -4px;
         border: none;
         border-radius: 50%;
         background: none;
@@ -843,7 +846,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 36px 20px 24px;
+        padding: 36px 16px 24px;
         text-align: center;
       }
 
@@ -871,7 +874,7 @@
       .success-sub {
         max-width: 260px;
         margin: 8px 0 20px;
-        font-size: 12.5px;
+        font-size: 11.5px;
         line-height: 1.5;
         color: #6b7280;
       }
@@ -954,7 +957,7 @@
         border-radius: 999px;
         background: #0086ff;
         color: #fff;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 700;
         white-space: nowrap;
         transition: background 120ms ease;
@@ -1373,7 +1376,7 @@
       .empty-list {
         margin-top: 60px;
         text-align: center;
-        font-size: 12px;
+        font-size: 11px;
         color: #9ca3af;
       }
 
@@ -1394,7 +1397,7 @@
     <!-- Empty state -->
     <section class="screen active" id="screen-empty">
       <header class="topbar list-topbar">
-        <span class="logo"><img src="logo-magalu.svg" alt="Magalu Ads" /></span>
+        <span class="logo"><img src="logo-ads-2.svg" alt="Magalu Ads" /></span>
         <button class="menu-icon" type="button" onclick="toggleListMenu(this)" aria-label="Abrir menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 12h16M4 18h16M4 6h16" />
@@ -1410,18 +1413,6 @@
         <span class="rocket"><img src="rocket.svg" alt="" /></span>
         <p class="empty-text">Crie sua primeira campanha agora e comece a vender mais!</p>
         <button class="cta" type="button" onclick="goTo('screen-select')">Criar campanha</button>
-      </div>
-      <div class="helper">
-        <button type="button" class="footer-helper" onclick="toggleHelper(this)" aria-expanded="false">
-          <svg class="helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          <span class="label">Sobre sua lista de campanhas</span>
-          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="helper-panel">
-          <div class="helper-panel-inner">
-            <p class="helper-text">É aqui que você acompanha suas campanhas depois de criadas: resultados, status e o que está sendo anunciado, tudo em um só lugar.</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1468,18 +1459,6 @@
         <button class="cta" type="button" id="advance-btn" disabled onclick="updateBudgetScreen(); goTo('screen-budget')">
           Avançar
         </button>
-      </div>
-      <div class="helper">
-        <button type="button" class="footer-helper" onclick="toggleHelper(this)" aria-expanded="false">
-          <svg class="helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          <span class="label">Como selecionar produtos</span>
-          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="helper-panel">
-          <div class="helper-panel-inner">
-            <p class="helper-text">Escolha os produtos que quer anunciar. Produtos com boas avaliações e fotos caprichadas tendem a performar melhor nos anúncios.</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1551,18 +1530,6 @@
       <div class="primary-row">
         <button class="cta" type="button" onclick="startPreview()">Criar campanha</button>
       </div>
-      <div class="helper">
-        <button type="button" class="footer-helper" onclick="toggleHelper(this)" aria-expanded="false">
-          <svg class="helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          <span class="label">Sobre duração e orçamento</span>
-          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="helper-panel">
-          <div class="helper-panel-inner">
-            <p class="helper-text">Defina por quantos dias a campanha roda e quanto investir por dia. Dá pra pausar ou ajustar o orçamento quando quiser.</p>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Preview -->
@@ -1608,18 +1575,6 @@
       </div>
       <div class="primary-row">
         <button class="cta" type="button" onclick="confirmCampaignCreation()">Confirmar e criar campanha</button>
-      </div>
-      <div class="helper">
-        <button type="button" class="footer-helper" onclick="toggleHelper(this)" aria-expanded="false">
-          <svg class="helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          <span class="label">O que são placements</span>
-          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="helper-panel">
-          <div class="helper-panel-inner">
-            <p class="helper-text">Placement é o lugar onde seu anúncio aparece no app, como a Home ou os resultados de busca. Veja como fica em cada um antes de confirmar.</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1674,7 +1629,7 @@
     <!-- Campaigns list -->
     <section class="screen" id="screen-list">
       <header class="topbar list-topbar">
-        <span class="logo"><img src="logo-magalu.svg" alt="Magalu Ads" /></span>
+        <span class="logo"><img src="logo-ads-2.svg" alt="Magalu Ads" /></span>
         <button class="menu-icon" type="button" onclick="toggleListMenu(this)" aria-label="Abrir menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 12h16M4 18h16M4 6h16" />
